@@ -15,11 +15,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thematch.co.kr/en.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#07080a">
 <link rel="alternate" hreflang="en" href="https://thematch.co.kr/en.html">
 <link rel="alternate" hreflang="ko" href="https://thematch.co.kr/">
 <link rel="icon" href="tmc-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&display=swap">
 <style>
   /* 규모 있는 미디어 회사처럼(사용자 11-08): 흰 바탕 + 큰 글씨 + 검은 첫 화면, 강조색은 빨강 하나만 */
   :root { --ink: #0a0a0a; --paper: #ffffff; --soft: #f4f4f5; --line: #e4e4e7; --mute: #6b6b74; --red: #ff2d55; }
@@ -401,6 +403,136 @@
     /* 줄 끝에 한 단어만 남지 않게 */
     p, li, h4 { text-wrap: pretty; }
     h1, h2, h3 { text-wrap: balance; }
+
+  /* ===== 12-11 새 디자인: 전체는 supahero(숯색·유리 알약 메뉴·둥근 카드), 히어로는 scrolltide(번진 빛·큰 제목) ===== */
+  :root { --bg: #17191a; --bg2: #1e2122; --card: #25282a; --bd: rgba(255,255,255,.08); --tx: #f4f4f5; --mt: #9aa0a6; }
+  body { background: var(--bg); color: var(--tx); }
+
+  /* 떠 있는 유리 알약 메뉴 */
+  header { inset: 12px 0 auto; padding: 0 16px; border: 0; color: #fff; }
+  header .wrap { height: 60px; max-width: 1180px; padding: 0 10px 0 24px; border-radius: 99px; gap: 28px;
+                 background: rgba(30,33,34,.55); border: 1px solid var(--bd); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+                 transition: background .25s; }
+  header.solid { background: none; color: #fff; border: 0; backdrop-filter: none; }
+  header.solid .wrap { background: rgba(23,25,26,.82); }
+  nav { gap: 28px; font-size: 14px; }
+  nav a small { display: none; }
+  nav a { opacity: .7; } nav a:hover { opacity: 1; }
+  .hbtn { padding: 9px 16px; border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.04); }
+  .hbtn.red { background: #fff; border-color: #fff; color: #0a0a0a; }
+
+  /* 히어로 */
+  .hero { align-items: center; justify-content: center; text-align: center; background: #07080a; }
+  .hero .bg { display: none; }
+  .hero .glow { position: absolute; inset: 0; filter: blur(90px); opacity: .9; }
+  .hero .glow i { position: absolute; border-radius: 50%; }
+  .hero .glow .g1 { left: -12%; top: 4%; width: 62vw; height: 62vw; max-width: 900px; max-height: 900px; background: radial-gradient(circle, rgba(214,92,38,.75), rgba(150,40,40,.35) 45%, transparent 70%); animation: g1 18s ease-in-out infinite alternate; }
+  .hero .glow .g2 { right: -14%; top: -6%; width: 60vw; height: 60vw; max-width: 880px; max-height: 880px; background: radial-gradient(circle, rgba(40,86,170,.8), rgba(24,44,96,.4) 45%, transparent 70%); animation: g2 22s ease-in-out infinite alternate; }
+  .hero .glow .g3 { left: 30%; bottom: -30%; width: 46vw; height: 46vw; max-width: 640px; max-height: 640px; background: radial-gradient(circle, rgba(255,45,85,.35), transparent 65%); animation: g1 26s ease-in-out infinite alternate-reverse; }
+  @keyframes g1 { to { transform: translate(6%, 8%) scale(1.12); } }
+  @keyframes g2 { to { transform: translate(-8%, 6%) scale(1.08); } }
+  .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 40%, transparent 40%, rgba(7,8,10,.85)), linear-gradient(0deg, var(--bg) 0%, transparent 22%); pointer-events: none; }
+  .hero .stars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: .7; }
+  .hero .wrap { z-index: 2; padding: 140px 28px 110px; display: flex; flex-direction: column; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 99px; font-size: 13px; color: rgba(255,255,255,.78);
+          background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px); transition: border-color .2s; }
+  .pill:hover { border-color: rgba(255,255,255,.3); }
+  .pill .dot { width: 7px; height: 7px; background: var(--red); box-shadow: 0 0 10px var(--red); }
+  .pill .en { font-size: 11px; letter-spacing: .16em; color: #fff; }
+  .pill b { opacity: .6; font-weight: 400; }
+  .hero h1 { margin: 26px 0 24px; font-family: "Bricolage Grotesque", "Pretendard Variable", sans-serif; font-size: clamp(46px, 7.6vw, 104px); line-height: 1.0; font-weight: 800; letter-spacing: -0.035em; }
+  .hero h1 em { color: transparent; background: linear-gradient(100deg, #ff2d55 10%, #ff7a59 55%, #ffb36b 95%); -webkit-background-clip: text; background-clip: text; padding-right: .04em; }
+  .hero p { max-width: 640px; font-size: clamp(15px, 1.6vw, 18px); color: rgba(255,255,255,.7); opacity: 1; line-height: 1.75; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 34px; }
+  .btnW, .btnO { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 99px; font-weight: 700; font-size: 15px; transition: transform .2s, background .2s; }
+  .btnW { background: #fff; color: #0a0a0a; box-shadow: 0 8px 30px -8px rgba(255,255,255,.35); }
+  .btnW:hover { transform: translateY(-2px); }
+  .btnO { color: #fff; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04); }
+  .btnO:hover { background: rgba(255,255,255,.1); }
+  .proof { display: flex; align-items: center; gap: 10px; margin-top: 30px; font-size: 14px; color: rgba(255,255,255,.7); }
+  .proof b { color: #fff; }
+  .balls { display: flex; }
+  .balls i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #07080a; margin-left: -8px; }
+  .balls i:first-child { margin-left: 0; background: linear-gradient(135deg, #ff2d55, #7a1430); }
+  .balls i:nth-child(2) { background: linear-gradient(135deg, #ff9a5b, #b3123a); }
+  .balls i:nth-child(3) { background: linear-gradient(135deg, #6ea8ff, #2a3f8f); }
+  .balls i:nth-child(4) { background: linear-gradient(135deg, #b9a4ff, #4b3a9e); }
+  .watch { display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 10px 22px 10px 10px; border-radius: 99px; text-align: left;
+           background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px); transition: border-color .2s; }
+  .watch:hover { border-color: rgba(255,255,255,.3); }
+  .watch .play { position: relative; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #ff2d55, #ff7a59); }
+  .watch .play::after { content: ""; position: absolute; left: 15px; top: 12px; border-left: 11px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+  .watch b { display: block; font-size: 15px; line-height: 1.3; }
+  .watch small { display: block; font-size: 12px; color: rgba(255,255,255,.55); }
+  .watch em { font-style: normal; margin-left: 10px; opacity: .6; }
+
+  /* 흐르는 띠: 빨간 띠 → 위아래 선만 있는 조용한 띠 */
+  .marquee { background: var(--bg); color: rgba(255,255,255,.42); border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); padding: 20px 0; }
+  .marquee div { font-size: 14px; letter-spacing: .22em; animation-duration: 40s; }
+  .marquee span { margin: 0 30px; }
+
+  /* 구역 공통 */
+  section { background: var(--bg); }
+  .biz, .careers { background: var(--bg2); }
+  .studio, .ip, .contact { background: var(--bg); }
+  h2 { color: #fff; }
+  .label { color: var(--mt); }
+  .head p { color: var(--mt); }
+
+  /* 회사 */
+  .shots div, .gal figure { border-radius: 20px; }
+  .vision { border-top: 1px solid var(--bd); }
+  .vision p { color: var(--mt); }
+  .org { background: var(--bg2); border: 1px solid var(--bd); }
+  .top::after, .ogs::before, .og::before { background: #3a3e41; }
+  .ceo { background: #fff; color: #0a0a0a; box-shadow: none; }
+  .staff { background: var(--card); border-color: #4a4f53; color: #fff; }
+  .staff::before { border-color: #4a4f53; }
+  .og { background: var(--card); border: 1px solid var(--bd); box-shadow: none; }
+  .ob { background: #2d3133; }
+  .og li { border-color: var(--bd); }
+  .og li span { color: var(--mt); }
+
+  /* 사업 */
+  .flow span { color: #e4e4e7; }
+  .card { border-radius: 22px; border: 1px solid var(--bd); }
+  .own { background: var(--card); border: 1px solid var(--bd); }
+  .bizCta { background: var(--card); border-color: var(--bd); color: #fff; }
+  .bigBtn.dark { background: #fff; color: #0a0a0a; }
+
+  /* 대표 IP·앱 */
+  .ipCard { background: var(--card); border: 1px solid var(--bd); }
+  .ipCard .pic { background: linear-gradient(90deg, transparent 55%, var(--card)), url(img/onair.jpg) 30% center / cover no-repeat #0f0f12; }
+  .appCard { border: 1px solid var(--bd); background: radial-gradient(90% 120% at 100% 0%, rgba(255,45,85,.45), transparent 60%), var(--card); }
+
+  /* 크리에이터·채용 */
+  .crew { background: var(--card); border: 1px solid var(--bd); }
+  .job { background: var(--card); border-color: var(--bd); color: #fff; }
+  .job p, .job .how { color: var(--mt); }
+  .job .how { border-color: var(--bd); }
+
+  /* 문의·회사 정보 */
+  .collabBox { background: linear-gradient(120deg, #ff2d55, #b3123a 70%, #7a1430); }
+  .cts { border-color: var(--bd); }
+  footer { background: #111314; border-color: var(--bd); }
+
+  .pc { display: inline; }
+  @media (max-width: 980px) { header .wrap { gap: 12px; } }
+  @media (max-width: 640px) {
+    header { inset: 8px 0 auto; padding: 0 10px; }
+    header .wrap { height: 54px; padding: 0 6px 0 18px; }
+    .pc { display: none; }
+    .hero .wrap { padding: 112px 20px 84px; }
+    .hero h1 { font-size: clamp(42px, 12.4vw, 60px); margin: 22px 0 18px; }
+    .hero .glow { filter: blur(56px); opacity: 1; }
+    .hero .glow .g1 { width: 120vw; height: 120vw; left: -60%; top: 24%; }
+    .hero .glow .g2 { width: 120vw; height: 120vw; right: -62%; top: 2%; }
+    .cta { width: 100%; }
+    .btnW, .btnO { flex: 1; justify-content: center; padding: 14px 10px; }
+    .proof { font-size: 13px; }
+    .marquee div { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero .glow i, .marquee div { animation: none; } }
 </style>
 </head>
 <body>
@@ -422,19 +554,24 @@
 </header>
 
 <div class="hero">
-  <div class="bg"></div>
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
   <div class="wrap">
-    <div class="kicker en">THE MATCH COMPANY</div>
-    <h1>Live Media<br>That <em>Connects</em><br>People.</h1>
-    <div class="row">
-      <p>The Match Company is a media company that covers it all: planning, scenario writing and production, AI film, software, app and game development, design, and live broadcasting.</p>
+    <a class="pill" href="https://thematch.live/"><span class="dot"></span><span class="en">ON AIR</span> Live 24/7, 365 days <b>→</b></a>
+    <h1>Live media that<br>connects <em>people.</em></h1>
+    <p>A media company that covers it all: planning, scenario writing and production,<br class="pc"> AI film, software, app and game development, design, and live broadcasting.</p>
+    <div class="cta">
+      <a class="btnW" href="#collab" data-collab>Work with us <b>→</b></a>
+      <a class="btnO" href="#business">Our services</a>
     </div>
+    <div class="proof"><span class="balls" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Broadcasting with <b>10+</b> creators</span></div>
+    <a class="watch" href="https://thematch.live/"><span class="play" aria-hidden="true"></span><span><b>Watch live now</b><small>thematch.live</small></span><em>→</em></a>
   </div>
 </div>
 
 <div class="marquee" aria-hidden="true"><div class="en">
-  <span>LIVE PRODUCTION</span><span>✦</span><span>CREATOR NETWORK</span><span>✦</span><span>SHORT-FORM STUDIO</span><span>✦</span><span>BRAND PARTNERSHIP</span><span>✦</span>
-  <span>LIVE PRODUCTION</span><span>✦</span><span>CREATOR NETWORK</span><span>✦</span><span>SHORT-FORM STUDIO</span><span>✦</span><span>BRAND PARTNERSHIP</span><span>✦</span>
+  <span>LIVE PRODUCTION</span><span>✦</span><span>CREATOR NETWORK</span><span>✦</span><span>SHORT-FORM STUDIO</span><span>✦</span><span>AI FILM</span><span>✦</span><span>APP &amp; GAME</span><span>✦</span><span>BRAND PARTNERSHIP</span><span>✦</span>
+  <span>LIVE PRODUCTION</span><span>✦</span><span>CREATOR NETWORK</span><span>✦</span><span>SHORT-FORM STUDIO</span><span>✦</span><span>AI FILM</span><span>✦</span><span>APP &amp; GAME</span><span>✦</span><span>BRAND PARTNERSHIP</span><span>✦</span>
 </div></div>
 
 <section id="company">
@@ -739,6 +876,24 @@ const $ = (id) => document.getElementById(id);
 const solid = () => $("hd").classList.toggle("solid", scrollY > innerHeight * 0.6);
 addEventListener("scroll", solid, { passive: true });
 solid();
+
+// 히어로 별 점(scrolltide 참고): 천천히 반짝이는 작은 점. 움직임 줄이기 설정이면 멈춘 그림만
+(() => {
+  const cv = $("stars"); if (!cv) return;
+  const ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, pts = [];
+  const size = () => {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    pts = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, s: Math.random() * 1.2 + .3, p: Math.random() * 6.28, v: Math.random() * .6 + .2 }));
+  };
+  const draw = (t) => {
+    ctx.clearRect(0, 0, W, H);
+    for (const q of pts) { ctx.globalAlpha = .25 + .5 * (.5 + .5 * Math.sin(q.p + t * .001 * q.v)); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(q.x, q.y, q.s, 0, 6.28); ctx.fill(); }
+    if (!still) requestAnimationFrame(draw);
+  };
+  size(); addEventListener("resize", size); requestAnimationFrame(draw);
+})();
 
 // 카톡 ID 복사(인앱 브라우저는 clipboard API 가 막힐 수 있어 예전 방식으로도)
 $("copyId").addEventListener("click", () => {
